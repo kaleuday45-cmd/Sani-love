@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sani 💖</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+background:radial-gradient(circle at center,#ff0066,#33001a,#000);
+display:flex;
+justify-content:center;
+align-items:center;
+font-family:'Segoe UI',sans-serif;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+.container{
+width:90%;
+max-width:650px;
+position:relative;
+z-index:2;
+}
+
+.hidden{display:none;}
+
+button{
+padding:12px 30px;
+margin:10px;
+border:none;
+border-radius:30px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.yes{
+background:#ff3399;
+color:white;
+box-shadow:0 0 20px #ff3399;
+}
+
+.no{
+background:white;
+color:black;
+position:relative;
+}
+
+button:hover{transform:scale(1.1);}
+
+.fade{
+animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+.heart{
+position:absolute;
+color:#ff66b3;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);opacity:0;}
+50%{opacity:1;}
+100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.fire{
+position:absolute;
+width:6px;
+height:6px;
+border-radius:50%;
+animation:explode 1s forwards;
+}
+
+@keyframes explode{
+to{
+transform:translate(var(--x),var(--y));
+opacity:0;
+}
+}
+
+#spotify{
+display:none;
+margin-top:20px;
+opacity:0;
+transition:2s;
+}
+
+.letterBox{
+background:white;
+color:#111;
+padding:25px;
+border-radius:20px;
+margin-top:30px;
+text-align:left;
+line-height:1.7;
+box-shadow:0 0 30px rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- 5 Valentine Screens -->
+<div id="stage1" class="fade">
+<h2>Will you be my Valentine? 💖</h2>
+<button class="yes" onclick="nextStage(1)">YES</button>
+<button class="no" onclick="moveNo(this)">NO</button>
+</div>
+
+<div id="stage2" class="hidden fade">
+<h2>Are you really sure? 😌</h2>
+<button class="yes" onclick="nextStage(2)">YES</button>
+<button class="no" onclick="moveNo(this)">NO</button>
+</div>
+
+<div id="stage3" class="hidden fade">
+<h2>Forever and ever? 💍</h2>
+<button class="yes" onclick="nextStage(3)">YES</button>
+<button class="no" onclick="moveNo(this)">NO</button>
+</div>
+
+<div id="stage4" class="hidden fade">
+<h2>No backing out now… 😏</h2>
+<button class="yes" onclick="nextStage(4)">YES</button>
+<button class="no" onclick="moveNo(this)">NO</button>
+</div>
+
+<div id="stage5" class="hidden fade">
+<h2>Last chance… Mine? 💖</h2>
+<button class="yes" onclick="startStory()">YES</button>
+<button class="no" onclick="moveNo(this)">NO</button>
+</div>
+
+<!-- Love Counter -->
+<div id="story" class="hidden fade">
+<h2>Together Since June 19, 2024 💕</h2>
+<p id="counter"></p>
+<button onclick="nextStory(1)">Our Meetings</button>
+</div>
+
+<!-- Meetings -->
+<div id="meeting1" class="hidden fade">
+<h3>10 August 2024</h3>
+<p>Café. Green top & white pants. First hug. Nervous, but everything felt right.</p>
+<button onclick="nextStory(2)">Next</button>
+</div>
+
+<div id="meeting2" class="hidden fade">
+<h3>26 October 2024</h3>
+<p>Safe. White & black stripes. Crochet octopus. Our first kiss. Slow. Emotional.</p>
+<button onclick="nextStory(3)">Next</button>
+</div>
+
+<div id="meeting3" class="hidden fade">
+<h3>31 December 2024</h3>
+<p>Red top. Curtain fell. Laughter. You on my lap. One of my happiest memories.</p>
+<button onclick="nextStory(4)">Next</button>
+</div>
+
+<div id="meeting4" class="hidden fade">
+<h3>18 February 2025</h3>
+<p>Metro. Black top. Lip mark on tissue. Moments too precious to rush.</p>
+<button onclick="nextStory(5)">Next</button>
+</div>
+
+<div id="meeting5" class="hidden fade">
+<h3>31 March 2025</h3>
+<p>Eid. White kurti. You glowing. I dropped you home. Unforgettable day.</p>
+<button onclick="finalReveal()">Continue</button>
+</div>
+
+<!-- Final Section -->
+<div id="final" class="hidden fade">
+<h2>Sani 💍 Forever</h2>
+
+<div id="spotify">
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/track/0q5e5KtUOhYQujmhLP0pKd"
+width="100%" height="80"
+frameborder="0"
+allow="encrypted-media">
+</iframe>
+</div>
+
+<div id="letterSection" style="display:none;">
+<div class="letterBox">
+<h3 style="text-align:center;color:#d1006c;">Happy Valentine’s Day 💖</h3>
+<p id="typedLetter"></p>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let yesScale=1;
+
+function nextStage(n){
+document.getElementById("stage"+n).classList.add("hidden");
+document.getElementById("stage"+(n+1)).classList.remove("hidden");
+yesScale+=0.2;
+}
+
+function moveNo(btn){
+const x=Math.random()*(window.innerWidth-100);
+const y=Math.random()*(window.innerHeight-50);
+btn.style.position="absolute";
+btn.style.left=x+"px";
+btn.style.top=y+"px";
+}
+
+function startStory(){
+document.getElementById("stage5").classList.add("hidden");
+document.getElementById("story").classList.remove("hidden");
+startCounter();
+}
+
+function nextStory(n){
+document.getElementById(n===1?"story":"meeting"+(n-1)).classList.add("hidden");
+document.getElementById("meeting"+n).classList.remove("hidden");
+}
+
+function finalReveal(){
+document.getElementById("meeting5").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+fireworks();
+const sp=document.getElementById("spotify");
+sp.style.display="block";
+setTimeout(()=>{sp.style.opacity="1";showLetter();},2000);
+}
+
+function startCounter(){
+const startDate=new Date("June 19, 2024 00:00:00").getTime();
+setInterval(()=>{
+const now=new Date().getTime();
+const diff=now-startDate;
+const days=Math.floor(diff/(1000*60*60*24));
+const hours=Math.floor((diff/(1000*60*60))%24);
+const minutes=Math.floor((diff/(1000*60))%60);
+const seconds=Math.floor((diff/1000)%60);
+document.getElementById("counter").innerHTML=
+days+" days "+hours+" hours "+minutes+" minutes "+seconds+" seconds";
+},1000);
+}
+
+const loveText=`Happy Valentine’s Day, my little princess Sani 💖
+You’re the softest smile in my world,
+The calm in my chaos,
+The cutest blush on my happiest days.
+Your deep black eyes hold my whole heart,
+Your sweet voice feels like home,
+And every night call with you is my favorite part of life.
+
+My princess with curls and glowing cheeks,
+In your tiny laughs, my forever speaks.
+Across the miles, still close you stay,
+My heart is yours, each night, each day.
+Happy Valentine’s Day, my love.
+Forever yours. 💕`;
+
+function showLetter(){
+document.getElementById("letterSection").style.display="block";
+let i=0;
+function type(){
+if(i<loveText.length){
+document.getElementById("typedLetter").innerHTML+=loveText.charAt(i);
+i++;
+setTimeout(type,30);
+}
+}
+type();
+}
+
+function fireworks(){
+for(let i=0;i<150;i++){
+const f=document.createElement("div");
+f.classList.add("fire");
+f.style.background=`hsl(${Math.random()*360},100%,60%)`;
+f.style.left="50%";
+f.style.top="50%";
+f.style.setProperty('--x',(Math.random()*500-250)+"px");
+f.style.setProperty('--y',(Math.random()*500-250)+"px");
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"%";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},800);
+
+</script>
+
+</body>
+</html>
